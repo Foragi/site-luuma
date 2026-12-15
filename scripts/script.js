@@ -19,6 +19,7 @@ document.querySelectorAll("[data-squeeze-carousel]").forEach((carousel) => {
   const detail = carousel.querySelector("[role='tabpanel']");
   const title = carousel.querySelector("[data-squeeze-title]");
   const description = carousel.querySelector("[data-squeeze-description]");
+  const cta = carousel.querySelector("[data-squeeze-cta]");
   let activeIndex = 0;
 
   const selectPanel = (index, focus = false) => {
@@ -35,6 +36,11 @@ document.querySelectorAll("[data-squeeze-carousel]").forEach((carousel) => {
     title.textContent = activePanel.dataset.title;
     description.textContent = activePanel.dataset.description;
     detail.setAttribute("aria-labelledby", activePanel.id);
+    if (cta) {
+      const ctaHref = activePanel.dataset.ctaHref;
+      cta.hidden = !ctaHref;
+      if (ctaHref) cta.href = ctaHref;
+    }
     if (focus) activePanel.focus();
   };
 

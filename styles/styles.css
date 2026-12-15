@@ -615,6 +615,16 @@ address { font-style: normal;
 .highlights-link { margin-top: 36px;
 }
 
+.squeeze-detail .squeeze-detail-cta { grid-column: 2;
+  margin-top: 4px;
+}
+.squeeze-detail .squeeze-detail-cta[hidden] { display: none;
+}
+@media (max-width: 767px) {
+  .squeeze-detail .squeeze-detail-cta { grid-column: 1 / -1;
+  }
+}
+
 /* Weekly programming */
 .programming { padding-top: clamp(48px, 6vw, 82px);
   padding-bottom: clamp(90px, 11vw, 155px);
