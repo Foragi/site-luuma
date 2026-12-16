@@ -77,6 +77,7 @@ if (!reducedMotion.matches) {
     [".menu-photo", ".menu-copy"],
     [".full-image-copy"],
     [".highlights-heading", ".squeeze-carousel"],
+    [".events-heading", ".events-feature"],
     [".story-note", ".story-photo"],
     [".visit-heading", ".visit-details", ".visit-image"],
   ];
