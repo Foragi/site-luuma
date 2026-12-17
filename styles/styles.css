@@ -604,22 +604,18 @@ address { font-style: normal;
   margin: -12px 0 14px;
 }
 
-.squeeze-arrow { width: 36px;
-  height: 36px;
+.squeeze-arrow { width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink);
   border-radius: 50%;
-  color: var(--ink);
-  background: transparent;
-  cursor: pointer;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.squeeze-arrow:hover { color: var(--paper);
+  color: var(--paper);
   background: var(--ink);
-  border-color: var(--ink);
+  box-shadow: 0 3px 10px rgba(23,23,23,.16);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease);
 }
 
 .squeeze-arrow:focus-visible, .squeeze-panel:focus-visible { outline: 2px solid var(--ink);
@@ -627,16 +623,34 @@ address { font-style: normal;
 }
 
 .squeeze-arrow::before { content: "";
-  width: 8px;
-  height: 8px;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transition: transform 160ms var(--ease);
 }
 
 .squeeze-arrow[data-squeeze-prev]::before { transform: translateX(2px) rotate(-135deg);
 }
 
 .squeeze-arrow[data-squeeze-next]::before { transform: translateX(-2px) rotate(45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .squeeze-arrow:hover { color: var(--paper);
+    background: #393733;
+    border-color: #393733;
+    transform: translateY(-2px);
+  }
+
+  .squeeze-arrow[data-squeeze-prev]:hover::before { transform: translateX(0) rotate(-135deg);
+  }
+
+  .squeeze-arrow[data-squeeze-next]:hover::before { transform: translateX(0) rotate(45deg);
+  }
+}
+
+.squeeze-arrow:active { transform: scale(.95);
 }
 
 .squeeze-panels { height: clamp(300px, 39vw, 500px);
@@ -656,7 +670,7 @@ address { font-style: normal;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: flex-grow 320ms var(--ease);
+  transition: flex-grow 260ms var(--ease);
 }
 
 .squeeze-panel.is-active { flex-grow: 3;
@@ -667,7 +681,7 @@ address { font-style: normal;
   content: "";
   background: linear-gradient(transparent, rgba(0,0,0,.52));
   opacity: .55;
-  transition: opacity 250ms ease;
+  transition: opacity 220ms var(--ease);
 }
 
 .squeeze-panel.is-active::after { opacity: 1;
@@ -678,7 +692,7 @@ address { font-style: normal;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 320ms var(--ease);
+  transition: transform 260ms var(--ease);
 }
 
 .squeeze-panel span { position: absolute;
@@ -691,7 +705,7 @@ address { font-style: normal;
   letter-spacing: .16em;
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 250ms ease, transform 250ms ease;
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
 }
 
 .squeeze-panel.is-active span { opacity: 1;
@@ -704,6 +718,10 @@ address { font-style: normal;
   grid-template-columns: minmax(180px, .72fr) 1.28fr;
   align-items: start;
   gap: 30px;
+  transition: opacity 140ms var(--ease);
+}
+
+.squeeze-detail.is-dimming { opacity: .48;
 }
 
 .squeeze-detail h3 { font: 500 clamp(22px, 2.4vw, 30px)/1.15 var(--sans);
@@ -1203,18 +1221,25 @@ address { font-style: normal;
 
   .squeeze-panels { height: clamp(270px, 52vw, 390px);
     display: block;
+    position: relative;
   }
 
-  .squeeze-panel { display: none;
+  .squeeze-panel { display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    transition: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease), visibility 0s linear 220ms;
   }
 
   .squeeze-panel.is-active { display: block;
-  }
-
-  .squeeze-panel img { transition: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 220ms var(--ease);
   }
 
   .squeeze-detail { grid-template-columns: minmax(160px, .8fr) 1.2fr;
@@ -1473,6 +1498,9 @@ address { font-style: normal;
   *, *::before, *::after { scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
+  }
+
+  .squeeze-arrow:hover, .squeeze-arrow:active { transform: none;
   }
 
   html { scroll-behavior: auto;

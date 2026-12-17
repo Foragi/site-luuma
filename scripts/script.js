@@ -21,9 +21,33 @@ document.querySelectorAll("[data-squeeze-carousel]").forEach((carousel) => {
   const description = carousel.querySelector("[data-squeeze-description]");
   const cta = carousel.querySelector("[data-squeeze-cta]");
   let activeIndex = 0;
+  let pendingPanel = null;
+
+  const updateDetail = (panel) => {
+    title.textContent = panel.dataset.title;
+    description.textContent = panel.dataset.description;
+    detail.setAttribute("aria-labelledby", panel.id);
+    if (cta) {
+      const ctaHref = panel.dataset.ctaHref;
+      cta.hidden = !ctaHref;
+      if (ctaHref) cta.href = ctaHref;
+    }
+  };
+
+  detail.addEventListener("transitionend", (event) => {
+    if (event.target !== detail || event.propertyName !== "opacity" || !detail.classList.contains("is-dimming")) return;
+    if (pendingPanel) updateDetail(pendingPanel);
+    pendingPanel = null;
+    detail.classList.remove("is-dimming");
+  });
 
   const selectPanel = (index, focus = false) => {
-    activeIndex = (index + panels.length) % panels.length;
+    const nextIndex = (index + panels.length) % panels.length;
+    if (nextIndex === activeIndex) {
+      if (focus) panels[nextIndex].focus();
+      return;
+    }
+    activeIndex = nextIndex;
 
     panels.forEach((panel, panelIndex) => {
       const selected = panelIndex === activeIndex;
@@ -33,13 +57,13 @@ document.querySelectorAll("[data-squeeze-carousel]").forEach((carousel) => {
     });
 
     const activePanel = panels[activeIndex];
-    title.textContent = activePanel.dataset.title;
-    description.textContent = activePanel.dataset.description;
-    detail.setAttribute("aria-labelledby", activePanel.id);
-    if (cta) {
-      const ctaHref = activePanel.dataset.ctaHref;
-      cta.hidden = !ctaHref;
-      if (ctaHref) cta.href = ctaHref;
+    if (reducedMotion.matches) {
+      pendingPanel = null;
+      updateDetail(activePanel);
+      detail.classList.remove("is-dimming");
+    } else {
+      pendingPanel = activePanel;
+      detail.classList.add("is-dimming");
     }
     if (focus) activePanel.focus();
   };
