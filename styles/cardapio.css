@@ -329,6 +329,25 @@ main{
   align-items:stretch;
   gap:16px
 }
+.dish-grid--compact{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:auto;
+  margin-top:12px
+}
+.dish-grid--compact .dish-body{padding:13px 14px 14px}
+.dish-grid--compact .dish-title{font-size:13px}
+.dish-grid--compact .dish-price{font-size:12px}
+.dish-grid--compact .dish-description{min-height:0;font-size:10px}
+.dish-grid--parmegiana{grid-template-columns:repeat(2,minmax(0,1fr))}
+.burger-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.burger-photo{aspect-ratio:1.5}
+.burger-note{
+  margin:14px 0 0;
+  color:#b7ada1;
+  font-size:11px;
+  line-height:1.5;
+  text-align:center
+}
 .dish-card{
   position:relative;
   z-index:0;
@@ -528,6 +547,7 @@ main{
   .main-nav{position:absolute;inset:77px 0 auto;padding:24px var(--page-gutter) 28px;flex-wrap:wrap;justify-content:flex-end;gap:12px 20px}
   .main-nav a{font-size:12px}
   .dish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dish-grid--compact{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:767px){
   .hero{min-height:760px;height:100svh;max-height:940px}
@@ -568,6 +588,7 @@ main{
   .main-nav{position:static;grid-column:1;justify-content:flex-start;gap:8px 14px;padding:0}
   .main-nav a{font-size:8px}
   .dish-grid{grid-template-columns:1fr}
+  .dish-grid--compact,.dish-grid--parmegiana{grid-template-columns:1fr}
   .dish-photo{aspect-ratio:1.7}
   .dish-body{padding:14px}
 }

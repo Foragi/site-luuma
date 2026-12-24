@@ -457,6 +457,133 @@ address { font-style: normal;
   padding-bottom: clamp(95px, 12vw, 170px);
 }
 
+.events { padding-bottom: clamp(95px, 12vw, 170px);
+}
+
+.events-heading { display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.events-index, .events-overline, .events-photo-caption { font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.events-index { color: var(--muted);
+}
+
+.events-feature { display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  min-height: 600px;
+  background: var(--dark);
+  color: var(--paper);
+}
+
+.events-photo { position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  background: #393733;
+}
+
+.events-photo::after { position: absolute;
+  inset: 45% 0 0;
+  content: "";
+  background: linear-gradient(transparent, rgba(0,0,0,.58));
+}
+
+.events-photo > img { position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.events-photo-caption { position: absolute;
+  z-index: 1;
+  right: 30px;
+  bottom: 28px;
+  left: 30px;
+  color: #fff;
+}
+
+.events-copy { position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(36px, 5vw, 76px) clamp(30px, 5vw, 72px);
+}
+
+.events-overline { color: #c5bda8;
+}
+
+.events-copy h2 { max-width: 530px;
+  margin-top: 27px;
+  font: 400 clamp(42px, 5vw, 68px)/.99 var(--sans);
+  letter-spacing: -.065em;
+}
+
+.events-copy h2 em { color: #c5bda8;
+  font-weight: 500;
+}
+
+.events-copy > p { max-width: 420px;
+  margin-top: 24px;
+  color: rgba(241,240,236,.72);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.events-types { display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.events-types span { padding: 9px 11px;
+  border: 1px solid rgba(241,240,236,.28);
+  border-radius: 100px;
+  color: rgba(241,240,236,.88);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.events-cta { margin-top: 28px;
+}
+
+.events-detail-photo { position: absolute;
+  right: -20px;
+  bottom: -30px;
+  width: 140px;
+  height: 120px;
+  overflow: hidden;
+  border: 6px solid var(--dark);
+}
+
+.events-detail-photo img { width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reveillon { padding-top: clamp(85px, 11vw, 155px);
+  padding-bottom: clamp(90px, 11vw, 155px);
+  border-top: 1px solid var(--line);
+}
+
+.reveillon-intro { margin: -22px 0 34px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+
+.reveillon .squeeze-detail p { white-space: pre-line; }
+
+#reveillon-tab-1 img { object-position: center top; }
+
 .highlights-heading { display: flex;
   justify-content: space-between;
   align-items: start;
@@ -477,22 +604,18 @@ address { font-style: normal;
   margin: -12px 0 14px;
 }
 
-.squeeze-arrow { width: 36px;
-  height: 36px;
+.squeeze-arrow { width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink);
   border-radius: 50%;
-  color: var(--ink);
-  background: transparent;
-  cursor: pointer;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.squeeze-arrow:hover { color: var(--paper);
+  color: var(--paper);
   background: var(--ink);
-  border-color: var(--ink);
+  box-shadow: 0 3px 10px rgba(23,23,23,.16);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease);
 }
 
 .squeeze-arrow:focus-visible, .squeeze-panel:focus-visible { outline: 2px solid var(--ink);
@@ -500,16 +623,34 @@ address { font-style: normal;
 }
 
 .squeeze-arrow::before { content: "";
-  width: 8px;
-  height: 8px;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transition: transform 160ms var(--ease);
 }
 
 .squeeze-arrow[data-squeeze-prev]::before { transform: translateX(2px) rotate(-135deg);
 }
 
 .squeeze-arrow[data-squeeze-next]::before { transform: translateX(-2px) rotate(45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .squeeze-arrow:hover { color: var(--paper);
+    background: #393733;
+    border-color: #393733;
+    transform: translateY(-2px);
+  }
+
+  .squeeze-arrow[data-squeeze-prev]:hover::before { transform: translateX(0) rotate(-135deg);
+  }
+
+  .squeeze-arrow[data-squeeze-next]:hover::before { transform: translateX(0) rotate(45deg);
+  }
+}
+
+.squeeze-arrow:active { transform: scale(.95);
 }
 
 .squeeze-panels { height: clamp(300px, 39vw, 500px);
@@ -529,7 +670,7 @@ address { font-style: normal;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: flex-grow 320ms var(--ease);
+  transition: flex-grow 260ms var(--ease);
 }
 
 .squeeze-panel.is-active { flex-grow: 3;
@@ -540,7 +681,7 @@ address { font-style: normal;
   content: "";
   background: linear-gradient(transparent, rgba(0,0,0,.52));
   opacity: .55;
-  transition: opacity 250ms ease;
+  transition: opacity 220ms var(--ease);
 }
 
 .squeeze-panel.is-active::after { opacity: 1;
@@ -551,7 +692,7 @@ address { font-style: normal;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 320ms var(--ease);
+  transition: transform 260ms var(--ease);
 }
 
 .squeeze-panel span { position: absolute;
@@ -564,7 +705,7 @@ address { font-style: normal;
   letter-spacing: .16em;
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 250ms ease, transform 250ms ease;
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
 }
 
 .squeeze-panel.is-active span { opacity: 1;
@@ -577,6 +718,10 @@ address { font-style: normal;
   grid-template-columns: minmax(180px, .72fr) 1.28fr;
   align-items: start;
   gap: 30px;
+  transition: opacity 140ms var(--ease);
+}
+
+.squeeze-detail.is-dimming { opacity: .48;
 }
 
 .squeeze-detail h3 { font: 500 clamp(22px, 2.4vw, 30px)/1.15 var(--sans);
@@ -598,6 +743,16 @@ address { font-style: normal;
 }
 
 .highlights-link { margin-top: 36px;
+}
+
+.squeeze-detail .squeeze-detail-cta { grid-column: 2;
+  margin-top: 4px;
+}
+.squeeze-detail .squeeze-detail-cta[hidden] { display: none;
+}
+@media (max-width: 767px) {
+  .squeeze-detail .squeeze-detail-cta { grid-column: 1 / -1;
+  }
 }
 
 /* Weekly programming */
@@ -922,6 +1077,9 @@ address { font-style: normal;
 }
 
 @media (max-width: 767px) {
+  .highlights .squeeze-panel:first-child img,
+  #reveillon-tab-1 img { object-position: center top; }
+
   .hero { min-height: 760px;
     height: 100svh;
     max-height: 940px;
@@ -997,6 +1155,36 @@ address { font-style: normal;
     padding-bottom: 100px;
   }
 
+  .events { padding-bottom: 100px;
+  }
+
+  .events-heading { align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .events-feature { grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .events-photo { min-height: 0;
+    height: clamp(310px, 86vw, 480px);
+  }
+
+  .events-copy { min-height: 440px;
+    padding: 37px 25px 55px;
+  }
+
+  .events-copy h2 { font-size: clamp(43px, 10vw, 62px);
+  }
+
+  .events-detail-photo { right: 0;
+    bottom: -35px;
+    width: 105px;
+    height: 92px;
+    border-width: 5px;
+  }
+
   .highlights-heading { flex-direction: column;
     gap: 22px;
     margin-bottom: 35px;
@@ -1033,18 +1221,25 @@ address { font-style: normal;
 
   .squeeze-panels { height: clamp(270px, 52vw, 390px);
     display: block;
+    position: relative;
   }
 
-  .squeeze-panel { display: none;
+  .squeeze-panel { display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    transition: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease), visibility 0s linear 220ms;
   }
 
   .squeeze-panel.is-active { display: block;
-  }
-
-  .squeeze-panel img { transition: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 220ms var(--ease);
   }
 
   .squeeze-detail { grid-template-columns: minmax(160px, .8fr) 1.2fr;
@@ -1303,6 +1498,9 @@ address { font-style: normal;
   *, *::before, *::after { scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
+  }
+
+  .squeeze-arrow:hover, .squeeze-arrow:active { transform: none;
   }
 
   html { scroll-behavior: auto;
